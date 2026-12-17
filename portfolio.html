@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TamilM | Professional Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+:root {
+    --orange: #ff6b00;
+    --dark: #222;
+    --light: #fff7f0;
+}
+
+body {
+    background: #ffffff;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+header {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px #00000012;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--orange);
+}
+
+.logo span {
+    color: #222;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 130px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h3 {
+    font-size: 24px;
+    color: #555;
+}
+
+.home-content h1 {
+    font-size: 55px;
+    margin: 10px 0;
+}
+
+.home-content h1 span {
+    color: var(--orange);
+}
+
+.home-content h2 {
+    color: var(--orange);
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.home-content p {
+    color: #666;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 12px 27px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+    border: 2px solid var(--orange);
+}
+
+.btn:hover {
+    background: white;
+    color: var(--orange);
+}
+
+.profile-img {
+    width: 340px;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 25px;
+    border: 7px solid #fff0e5;
+    box-shadow: 0 10px 35px #ff6b0030;
+}
+
+.heading {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.heading span {
+    color: var(--orange);
+}
+
+.about {
+    background: var(--light);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.skills {
+    text-align: center;
+}
+
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    background: white;
+    padding: 25px 12px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000012;
+    border-bottom: 4px solid var(--orange);
+    font-size: 18px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    background: var(--light);
+    color: var(--orange);
+}
+
+.education {
+    background: var(--light);
+}
+
+.edu-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.edu-card {
+    background: white;
+    margin-bottom: 20px;
+    padding: 25px;
+    border-left: 5px solid var(--orange);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.edu-card h3 {
+    color: var(--orange);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.edu-card p {
+    color: #555;
+    font-size: 17px;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000012;
+    border-bottom: 4px solid var(--orange);
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card h3 {
+    color: var(--orange);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: #666;
+}
+
+.contact {
+    background: var(--light);
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-content p {
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.contact-content a {
+    color: var(--orange);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+footer span {
+    color: var(--orange);
+}
+
+.social {
+    margin-top: 20px;
+}
+
+.social a {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 18px;
+    color: white;
+    background: var(--orange);
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+@media(max-width: 900px) {
+    .skill-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-content h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+        color: var(--orange);
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 5px 10px #00000015;
+    }
+
+    nav.active {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 12px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 120px;
+    }
+
+    .profile-img {
+        width: 260px;
+        height: 300px;
+    }
+
+    .home-content h1 {
+        font-size: 38px;
+    }
+
+    .home-content h2 {
+        font-size: 23px;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+
+    .skill-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">Tamil<span>M.</span></div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#education" onclick="closeMenu()">Education</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+
+    <div class="home-content">
+        <h3>Hello, I'm</h3>
+
+        <h1><span>Tamil M</span></h1>
+
+        <h2>Full Stack Web Developer</h2>
+
+        <p>
+            I am a B.Sc Computer Science student and passionate
+            web developer. I enjoy creating modern, responsive
+            and user-friendly websites using modern technologies.
+            I am always interested in learning new skills and
+            improving my programming knowledge.
+        </p>
+
+        <a href="#about" class="btn">About Me</a>
+        <a href="#contact" class="btn">Hire Me</a>
+    </div>
+
+    <div>
+        <img src="profile.jpg" alt="Tamil Profile Photo"
+        class="profile-img">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <div class="about-content">
+
+        <p>
+            My name is Tamil M. I am currently pursuing
+            B.Sc Computer Science. I have a strong interest
+            in web development and programming.
+        </p>
+
+        <p>
+            I have knowledge of HTML, CSS, JavaScript,
+            Python, React.js, Express.js, MySQL and MongoDB.
+            I also have knowledge of Bootstrap, React Bootstrap
+            and Microsoft Excel.
+        </p>
+
+        <p>
+            My goal is to become a skilled software developer
+            and build innovative applications that solve
+            real-world problems.
+        </p>
+
+        <a href="#contact" class="btn">Contact Me</a>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="skill-container">
+
+        <div class="skill-card">HTML5</div>
+        <div class="skill-card">CSS3</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">Python</div>
+        <div class="skill-card">React.js</div>
+        <div class="skill-card">Express.js</div>
+        <div class="skill-card">MySQL</div>
+        <div class="skill-card">MongoDB</div>
+        <div class="skill-card">Bootstrap</div>
+        <div class="skill-card">React Bootstrap</div>
+        <div class="skill-card">Microsoft Excel</div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+
+    <h2 class="heading">My <span>Education</span></h2>
+
+    <div class="edu-container">
+
+        <div class="edu-card">
+            <h3>B.Sc Computer Science - First Year</h3>
+            <p>Percentage: 76%</p>
+        </div>
+
+        <div class="edu-card">
+            <h3>B.Sc Computer Science - Second Year</h3>
+            <p>Percentage: 71%</p>
+        </div>
+
+        <div class="edu-card">
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <p>Marks: 495 / 600</p>
+            <p>Percentage: 82.5%</p>
+        </div>
+
+        <div class="edu-card">
+            <h3>Secondary School Leaving Certificate (SSLC)</h3>
+            <p>Marks: 395 / 500</p>
+            <p>Percentage: 79%</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <h3>Web Development</h3>
+            <p>
+                Personal website development using HTML,
+                CSS and JavaScript.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Frontend Development</h3>
+            <p>
+                Responsive user interfaces using React.js,
+                Bootstrap and CSS.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Database Management</h3>
+            <p>
+                Database learning and management using
+                MySQL and MongoDB.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <div class="contact-content">
+
+        <p>Let's connect and work together!</p>
+
+        <p>👤 Name: Tamil M</p>
+
+        <p>💻 Role: Full Stack Web Developer</p>
+
+        <!-- Replace with your actual email -->
+        <p>📧 Email:
+            <a href="mailto:yourmail@gmail.com">
+                yourmail@gmail.com
+            </a>
+        </p>
+
+        <!-- Add your actual GitHub URL -->
+        <div class="social">
+            <a href="https://github.com/" target="_blank">
+                GitHub
+            </a>
+
+            <a href="https://linkedin.com/" target="_blank">
+                LinkedIn
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Copyright © 2026 <span>Tamil M</span>.
+    All Rights Reserved.</p>
+
+    <p>Designed with ❤️ by Tamil M</p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
